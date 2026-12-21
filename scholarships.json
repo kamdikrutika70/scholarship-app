@@ -1,0 +1,378 @@
+[
+  {
+    "id": "S01",
+    "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna (EBC - 50% Tuition & Exam Fee) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["Open", "EWS"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet",
+      "Aadhaar card"
+    ]
+  },
+  {
+    "id": "S02",
+    "name": "Free Professional Education Scheme for Girls - Technical Education (100% Tuition & Exam Fee) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["Open", "EWS"],
+      "min_marks": 0,
+      "gender": "female",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet",
+      "Aadhaar card"
+    ]
+  },
+  {
+    "id": "S03",
+    "name": "Rajarshi Chhatrapati Shahu Maharaj Tuition Fee Scholarship - SEBC (Technical Education) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["SEBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "Non-Creamy Layer certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet"
+    ]
+  },
+  {
+    "id": "S04",
+    "name": "Dr. Panjabrao Deshmukh Vastigruh Nirvah Bhatta Yojna (EBC/EWS Hostel Allowance) [MahaDBT]",
+    "amount": 60000,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["Open", "EWS"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet",
+      "Bank passbook"
+    ]
+  },
+  {
+    "id": "S05",
+    "name": "Dr. Panjabrao Deshmukh Hostel Maintenance Allowance - SEBC (Technical Education) [MahaDBT]",
+    "amount": 60000,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["SEBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Bank passbook"
+    ]
+  },
+  {
+    "id": "S06",
+    "name": "Post Matric Scholarship to OBC Students [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 250000,
+      "categories": ["OBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet"
+    ]
+  },
+  {
+    "id": "S07",
+    "name": "Tuition Fees and Examination Fees to OBC Students (Freeship) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["OBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "Non-Creamy Layer certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt"
+    ]
+  },
+  {
+    "id": "S08",
+    "name": "Post Matric Scholarship to VJNT Students [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 250000,
+      "categories": ["VJ/NT"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet"
+    ]
+  },
+  {
+    "id": "S09",
+    "name": "Tuition Fees and Examination Fees to VJNT Students (Freeship) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["VJ/NT"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "Non-Creamy Layer certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt"
+    ]
+  },
+  {
+    "id": "S10",
+    "name": "Post Matric Scholarship to SBC Students [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 250000,
+      "categories": ["SBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet"
+    ]
+  },
+  {
+    "id": "S11",
+    "name": "Tuition Fees and Examination Fees to SBC Students (Freeship) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["SBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "Non-Creamy Layer certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt"
+    ]
+  },
+  {
+    "id": "S12",
+    "name": "Government of India Post-Matric Scholarship (SC) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 250000,
+      "categories": ["SC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "Marksheet",
+      "Bank passbook",
+      "Aadhaar card"
+    ]
+  },
+  {
+    "id": "S13",
+    "name": "Post Matric Scholarship Scheme (Government of India - ST) [MahaDBT]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 250000,
+      "categories": ["ST"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "Marksheet",
+      "Bank passbook",
+      "Aadhaar card"
+    ]
+  },
+  {
+    "id": "S14",
+    "name": "Scholarship for Minority Students Pursuing Higher & Professional Education (Technical, Non-Medical) [MahaDBT]",
+    "amount": 50000,
+    "deadline": null,
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 800000,
+      "categories": ["Open", "EWS", "SEBC", "OBC"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": true
+    },
+    "required_docs": [
+      "Income certificate",
+      "Marksheet",
+      "Fee Paid Receipt",
+      "Aadhaar card",
+      "Bank passbook"
+    ]
+  },
+  {
+    "id": "S15",
+    "name": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT - Maharashtra [NSP]",
+    "amount": null,
+    "deadline": null,
+    "source_url": "https://scholarships.gov.in/",
+    "portal_path": null,
+    "proof_url": null,
+    "last_verified": null,
+    "needs_verification": true,
+    "eligibility": {
+      "max_income": 250000,
+      "categories": ["OBC", "EWS", "VJ/NT"],
+      "min_marks": 0,
+      "gender": "any",
+      "minority_only": false
+    },
+    "required_docs": [
+      "Income certificate",
+      "Caste certificate",
+      "CAP Allotment Letter",
+      "Fee Paid Receipt",
+      "Marksheet"
+    ]
+  }
+]
