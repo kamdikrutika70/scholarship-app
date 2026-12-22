@@ -146,7 +146,9 @@ UI_TEXT = {
         "email_limit_reached": "Session limit reached: you can send at most 3 reminder emails per session.",
         "email_system_note": "Note: Reminders are sent from the system email address and may land in your Spam/Junk folder.",
         "email_invalid_recipient": "Please enter a valid email address (for example, name@example.com).",
-        "email_missing_secrets": "Email credentials (EMAIL_ADDRESS / EMAIL_PASSWORD) are missing in .streamlit/secrets.toml.",
+        "email_demo_disabled": "Email reminders are turned off in this public demo.",
+        "email_preview_title": "Preview of the reminder email",
+        "email_missing_secrets": "Email reminders are turned off in this public demo.",
         "email_auth_failed": "Gmail sign-in failed. Check EMAIL_ADDRESS and your Gmail App Password in .streamlit/secrets.toml.",
         "email_send_failed": "Could not send email right now. Check your internet connection and try again.",
     },
@@ -234,7 +236,9 @@ UI_TEXT = {
         "email_limit_reached": "या सत्राची मर्यादा पूर्ण झाली आहे: एका सत्रात जास्तीत जास्त ३ स्मरणपत्र ईमेल पाठवता येतात.",
         "email_system_note": "टीप: हा ईमेल सिस्टमच्या ईमेल पत्त्यावरून पाठवला जातो आणि तो कदाचित तुमच्या Spam/Junk फोल्डरमध्ये येऊ शकतो.",
         "email_invalid_recipient": "कृपया वैध ईमेल पत्ता लिहा (उदा. name@example.com).",
-        "email_missing_secrets": ".streamlit/secrets.toml मध्ये EMAIL_ADDRESS किंवा EMAIL_PASSWORD माहिती उपलब्ध नाही.",
+        "email_demo_disabled": "या सार्वजनिक डेमोमध्ये ईमेल स्मरणपत्रे बंद आहेत.",
+        "email_preview_title": "स्मरणपत्र ईमेलचे पूर्वावलोकन",
+        "email_missing_secrets": "या सार्वजनिक डेमोमध्ये ईमेल स्मरणपत्रे बंद आहेत.",
         "email_auth_failed": "Gmail लॉगिन अयशस्वी झाले. कृपया .streamlit/secrets.toml मधील ईमेल व App Password तपासा.",
         "email_send_failed": "सध्या ईमेल पाठवता आला नाही. कृपया इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.",
     },
@@ -422,6 +426,16 @@ def describe_who_it_is_for(scheme: dict, t: dict) -> str:
     if rules.get("minority_only"):
         parts.append(t["who_for_minority"])
     return " · ".join(parts)
+
+
+def load_email_credentials() -> tuple[str, str]:
+    """Return optional sender credentials from Streamlit secrets without displaying them."""
+    try:
+        sender_email = str(st.secrets["EMAIL_ADDRESS"] or "").strip()
+        app_password = str(st.secrets["EMAIL_PASSWORD"] or "").strip()
+    except Exception:
+        return "", ""
+    return sender_email, app_password
 
 
 def show_illustration(filename: str, width: int, key: str) -> None:
@@ -735,26 +749,35 @@ def main() -> None:
             st.info(t["empty_email"])
         else:
             st.session_state.setdefault("emails_sent_count", 0)
+            sender_email, app_password = load_email_credentials()
+            email_ready = notify.has_email_credentials(sender_email, app_password)
             st.caption(t["email_for_scheme"].format(scheme=selected_scheme["name"]))
             recipient_email = st.text_input(
                 t["recipient_label"],
                 placeholder=t["recipient_placeholder"],
             )
 
-            send_clicked = st.button(t["send_btn"], type="primary")
+            if not email_ready:
+                st.info(t["email_demo_disabled"])
+
+            send_clicked = st.button(t["send_btn"], type="primary", disabled=not email_ready)
             st.caption(t["email_system_note"])
+
+            with st.expander(t["email_preview_title"]):
+                st.text(
+                    notify.build_reminder_preview(
+                        scheme_name=selected_scheme["name"],
+                        deadline=scheme_deadline,
+                        days_left=scheme_days_left,
+                        pending_docs=[format_doc_name(doc, lang) for doc in pending_docs],
+                        lang=lang,
+                    )
+                )
 
             if send_clicked:
                 if st.session_state["emails_sent_count"] >= MAX_EMAILS_PER_SESSION:
                     st.warning(t["email_limit_reached"])
                 else:
-                    try:
-                        sender_email = st.secrets["EMAIL_ADDRESS"]
-                        app_password = st.secrets["EMAIL_PASSWORD"]
-                    except Exception:
-                        sender_email = ""
-                        app_password = ""
-
                     with st.spinner(t["sending_email"]):
                         sent_ok, status_code = notify.send_reminder(
                             recipient_email=recipient_email,
