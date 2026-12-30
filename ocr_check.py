@@ -16,6 +16,11 @@ LOCAL_MAR_FILE = LOCAL_TESSDATA_DIR / "mar.traineddata"
 TOKEN_MATCH_CUTOFF = 82
 TRANSLIT_TOKEN_CUTOFF = 74
 MAX_CERT_AGE_DAYS = 365
+# TODO: Verify exact per-document upload size limit on the official MahaDBT / NSP portal.
+MAX_UPLOAD_KB = 500
+
+AADHAAR_PATTERN = re.compile(r"(?<!\d)(?:\d{12}|\d{4}[\s\-]\d{4}[\s\-]\d{4})(?!\d)")
+IFSC_PATTERN = re.compile(r"\b[A-Z]{4}0[A-Z0-9]{6}\b")
 
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
@@ -437,6 +442,80 @@ def find_annual_income(ocr_text: str) -> int | None:
     return None
 
 
+def _evaluate_certificate_rules(
+    name_text: str,
+    date_texts: list[str],
+    income_texts: list[str],
+    profile_name: str,
+    max_income: int,
+    parent_name: str = "",
+) -> tuple[list[str], date | None, int | None]:
+    """Run shared name, issue-date, and income rules and return (error_codes, date, income)."""
+    error_codes: list[str] = []
+
+    if not is_name_match(name_text, profile_name, parent_name=parent_name):
+        error_codes.append("NAME_MISMATCH")
+
+    doc_date = None
+    for candidate_text in date_texts:
+        if candidate_text:
+            doc_date = find_issue_date(candidate_text)
+            if doc_date is not None:
+                break
+    if doc_date is None:
+        error_codes.append("DATE_NOT_FOUND")
+    elif (date.today() - doc_date).days > MAX_CERT_AGE_DAYS:
+        error_codes.append("CERT_EXPIRED")
+
+    detected_income = None
+    for candidate_text in income_texts:
+        if candidate_text:
+            detected_income = find_annual_income(candidate_text)
+            if detected_income is not None:
+                break
+    if detected_income is None:
+        error_codes.append("INCOME_NOT_FOUND")
+    elif detected_income > max_income:
+        error_codes.append("INCOME_ABOVE_LIMIT")
+
+    return error_codes, doc_date, detected_income
+
+
+def check_income_certificate_text(
+    text: str,
+    profile_name: str,
+    max_income: int,
+    parent_name: str = "",
+) -> dict:
+    """Validate pasted income certificate text using the same rules and error codes as OCR."""
+    normalized = (text or "").translate(DEVANAGARI_DIGITS).strip()
+    if not normalized:
+        return {
+            "passed": False,
+            "error_codes": ["UNREADABLE_IMAGE"],
+            "detected_date": None,
+            "detected_income": None,
+            "raw_text": "",
+        }
+
+    error_codes, doc_date, detected_income = _evaluate_certificate_rules(
+        name_text=normalized,
+        date_texts=[normalized],
+        income_texts=[normalized],
+        profile_name=profile_name,
+        max_income=max_income,
+        parent_name=parent_name,
+    )
+
+    return {
+        "passed": len(error_codes) == 0,
+        "error_codes": error_codes,
+        "detected_date": doc_date.isoformat() if doc_date else None,
+        "detected_income": detected_income,
+        "raw_text": normalized,
+    }
+
+
 def check_income_certificate(
     image_bytes: bytes,
     profile_name: str,
@@ -457,22 +536,15 @@ def check_income_certificate(
     eng_combined = "\n".join(eng_texts)
     mar_combined = "\n".join(mar_texts)
     all_combined = "\n".join(eng_texts + mar_texts)
-    error_codes: list[str] = []
 
-    if not is_name_match(all_combined, profile_name, parent_name=parent_name):
-        error_codes.append("NAME_MISMATCH")
-
-    doc_date = find_issue_date(eng_combined) or find_issue_date(mar_combined)
-    if doc_date is None:
-        error_codes.append("DATE_NOT_FOUND")
-    elif (date.today() - doc_date).days > MAX_CERT_AGE_DAYS:
-        error_codes.append("CERT_EXPIRED")
-
-    detected_income = find_annual_income(eng_combined) or find_annual_income(mar_combined)
-    if detected_income is None:
-        error_codes.append("INCOME_NOT_FOUND")
-    elif detected_income > max_income:
-        error_codes.append("INCOME_ABOVE_LIMIT")
+    error_codes, doc_date, detected_income = _evaluate_certificate_rules(
+        name_text=all_combined,
+        date_texts=[eng_combined, mar_combined],
+        income_texts=[eng_combined, mar_combined],
+        profile_name=profile_name,
+        max_income=max_income,
+        parent_name=parent_name,
+    )
 
     if mar_texts and _has_devanagari(mar_combined):
         display_text = mar_texts[-1]
@@ -486,3 +558,38 @@ def check_income_certificate(
         "detected_income": detected_income,
         "raw_text": display_text,
     }
+
+
+def is_upload_too_large(num_bytes: int, max_kb: int = MAX_UPLOAD_KB) -> bool:
+    """Return True if an uploaded file is larger than max_kb kilobytes."""
+    return num_bytes > max_kb * 1024
+
+
+def check_aadhaar_text(text: str) -> dict:
+    """Check if text contains a 12-digit number (optionally grouped in 4s); never return the number."""
+    normalized = (text or "").translate(DEVANAGARI_DIGITS)
+    return {"passed": bool(AADHAAR_PATTERN.search(normalized))}
+
+
+def check_aadhaar_image(image_bytes: bytes) -> dict:
+    """Run in-memory OCR for an Aadhaar image and return only pass/fail and optional error_code."""
+    eng_texts, mar_texts, ocr_error = extract_text_by_lang(image_bytes)
+    if ocr_error:
+        return {"passed": False, "error_code": ocr_error}
+    result = check_aadhaar_text("\n".join(eng_texts + mar_texts))
+    return {"passed": result["passed"], "error_code": None}
+
+
+def check_bank_passbook_text(text: str) -> dict:
+    """Check if text contains an IFSC code matching [A-Z]{4}0[A-Z0-9]{6}."""
+    normalized = (text or "").translate(DEVANAGARI_DIGITS)
+    return {"passed": bool(IFSC_PATTERN.search(normalized))}
+
+
+def check_bank_passbook_image(image_bytes: bytes) -> dict:
+    """Run in-memory OCR for a bank passbook image and return pass/fail and optional error_code."""
+    eng_texts, mar_texts, ocr_error = extract_text_by_lang(image_bytes)
+    if ocr_error:
+        return {"passed": False, "error_code": ocr_error}
+    result = check_bank_passbook_text("\n".join(eng_texts + mar_texts))
+    return {"passed": result["passed"], "error_code": None}

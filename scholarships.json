@@ -13,8 +13,10 @@
       "max_income": 800000,
       "categories": ["Open", "EWS"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -39,7 +41,9 @@
       "categories": ["Open", "EWS"],
       "min_marks": 0,
       "gender": "female",
-      "minority_only": false
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -63,8 +67,10 @@
       "max_income": 800000,
       "categories": ["SEBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -89,8 +95,10 @@
       "max_income": 800000,
       "categories": ["Open", "EWS"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -114,8 +122,10 @@
       "max_income": 800000,
       "categories": ["SEBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -139,8 +149,10 @@
       "max_income": 250000,
       "categories": ["OBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -164,8 +176,10 @@
       "max_income": 800000,
       "categories": ["OBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -189,8 +203,10 @@
       "max_income": 250000,
       "categories": ["VJ/NT"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -214,8 +230,10 @@
       "max_income": 800000,
       "categories": ["VJ/NT"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -239,8 +257,10 @@
       "max_income": 250000,
       "categories": ["SBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -264,8 +284,10 @@
       "max_income": 800000,
       "categories": ["SBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -289,8 +311,10 @@
       "max_income": 250000,
       "categories": ["SC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -314,8 +338,10 @@
       "max_income": 250000,
       "categories": ["ST"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -339,8 +365,10 @@
       "max_income": 800000,
       "categories": ["Open", "EWS", "SEBC", "OBC"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": true
+      "gender": null,
+      "minority_only": true,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
@@ -364,8 +392,10 @@
       "max_income": 250000,
       "categories": ["OBC", "EWS", "VJ/NT"],
       "min_marks": 0,
-      "gender": "any",
-      "minority_only": false
+      "gender": null,
+      "minority_only": null,
+      "disability_only": null,
+      "course_levels": null
     },
     "required_docs": [
       "Income certificate",
